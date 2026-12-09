@@ -1,0 +1,18 @@
+{
+  "name": "migration-copilot",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "LAB static app and CLI that turns a synthetic UCCE export into a migration pack.",
+  "scripts": {
+    "fixtures": "node scripts/build-fixtures.mjs",
+    "test": "node --test",
+    "start": "node cli/serve.mjs",
+    "demo": "node cli/migrate.mjs --fixture fixtures/small.json --target webex --out /tmp/mc-pack"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "fast-check": "^4.11.0",
+    "puppeteer-core": "^24.36.1"
+  }
+}

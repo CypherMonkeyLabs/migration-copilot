@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Migration Copilot · LAB</title>
+  <link rel="stylesheet" href="./src/styles.css">
+  <link rel="icon" href="./favicon.svg">
+</head>
+<body>
+  <header class="top">
+    <p class="lab">LAB</p>
+    <div>
+      <h1>Migration Copilot</h1>
+      <p class="lede">A static lab for a synthetic Cisco contact-center export. Four browser agents write a migration pack for Webex Contact Center, Genesys Cloud, or Five9. No model key. No live system.</p>
+    </div>
+  </header>
+  <section class="controls" aria-label="Run">
+    <label>Export
+      <select id="fixture">
+        <option value="small">Small · 10 objects</option>
+        <option value="medium">Medium · 60 objects</option>
+        <option value="messy">Messy · orphans and loops</option>
+      </select>
+    </label>
+    <label>Or a local JSON file
+      <input id="file" type="file" accept="application/json,.json">
+    </label>
+    <label>Target
+      <select id="target">
+        <option value="webex">Webex Contact Center</option>
+        <option value="genesys">Genesys Cloud</option>
+        <option value="five9">Five9</option>
+      </select>
+    </label>
+    <button id="run" type="button">Run agents</button>
+    <button id="download" type="button" disabled>Download pack</button>
+    <p id="status" class="status" role="status">Choose a synthetic export and a target, then run.</p>
+  </section>
+  <p class="pair">Pairs with the UC Lab campus. Sample configs are synthetic.</p>
+  <main id="report"></main>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

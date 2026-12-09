@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "migration-copilot"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

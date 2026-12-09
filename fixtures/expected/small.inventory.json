@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "callTypes": 1,
+    "dialedNumbers": 1,
+    "skillGroups": 1,
+    "precisionQueues": 1,
+    "agents": 2,
+    "scripts": 1,
+    "cvpApps": 1,
+    "ctiRoutePoints": 1,
+    "translationRoutes": 0,
+    "peripheralGateways": 0,
+    "integrations": 1
+  },
+  "total": 10,
+  "orphans": [],
+  "deadRoutes": []
+}

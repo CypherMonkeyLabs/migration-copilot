@@ -1,0 +1,73 @@
+{
+  "name": "Migration Copilot lab",
+  "networks": [
+    {
+      "name": "migration-copilot",
+      "front_man": "copilot",
+      "hocon": "./migration-copilot.network.json",
+      "description": "Four lab agents that read a synthetic UCCE export and write a migration pack.",
+      "tags": ["lab", "agentified-website"],
+      "sample_queries": [
+        "Count the objects in this synthetic export",
+        "Map the skill groups to Webex Contact Center",
+        "Which routes are dead",
+        "Write the lab cutover waves"
+      ]
+    }
+  ],
+  "inference": {
+    "mode": "deterministic-local",
+    "default_model": null,
+    "byok": false,
+    "note": "This lab runtime does not call a model and does not accept a key. llm_router names are labels for the challenge checker. They are not fetched."
+  },
+  "llm_router": {
+    "base_url": "./lab-router",
+    "mock": true,
+    "byok_router": "./lab-router",
+    "publisher_funded": false
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "allow_origins": [],
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "migration-copilot",
+    "front_man": "copilot",
+    "available": false,
+    "reason": "This is a static lab bundle. It does not host an MCP server."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "migration-copilot",
+        "front_man": "copilot",
+        "aliases": ["migration-copilot", "copilot"],
+        "url": "migration-copilot"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": false,
+    "direct_mcp_requires_cors": false,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["inventory", "mapper", "risk", "plan"]
+  }
+}

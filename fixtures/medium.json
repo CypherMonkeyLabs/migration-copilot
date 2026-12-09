@@ -1,0 +1,773 @@
+{
+  "schema": "ucce-lab-export-v1",
+  "label": "LAB",
+  "synthetic": true,
+  "site": "Northwind Lab",
+  "notes": "Synthetic lab export. Not a customer configuration.",
+  "callTypes": [
+    {
+      "id": "CT_1",
+      "name": "Lab call type 1",
+      "scriptId": "SCR_1"
+    },
+    {
+      "id": "CT_2",
+      "name": "Lab call type 2",
+      "scriptId": "SCR_2"
+    },
+    {
+      "id": "CT_3",
+      "name": "Lab call type 3",
+      "scriptId": "SCR_3"
+    },
+    {
+      "id": "CT_4",
+      "name": "Lab call type 4",
+      "scriptId": "SCR_4"
+    },
+    {
+      "id": "CT_5",
+      "name": "Lab call type 5",
+      "scriptId": "SCR_1"
+    },
+    {
+      "id": "CT_6",
+      "name": "Lab call type 6",
+      "scriptId": "SCR_2"
+    }
+  ],
+  "dialedNumbers": [
+    {
+      "id": "DN_1",
+      "name": "Lab dialed number 1",
+      "digits": "lab-810",
+      "callTypeId": "CT_1"
+    },
+    {
+      "id": "DN_2",
+      "name": "Lab dialed number 2",
+      "digits": "lab-811",
+      "callTypeId": "CT_2"
+    },
+    {
+      "id": "DN_3",
+      "name": "Lab dialed number 3",
+      "digits": "lab-812",
+      "callTypeId": "CT_3"
+    },
+    {
+      "id": "DN_4",
+      "name": "Lab dialed number 4",
+      "digits": "lab-813",
+      "callTypeId": "CT_4"
+    },
+    {
+      "id": "DN_5",
+      "name": "Lab dialed number 5",
+      "digits": "lab-814",
+      "callTypeId": "CT_5"
+    },
+    {
+      "id": "DN_6",
+      "name": "Lab dialed number 6",
+      "digits": "lab-815",
+      "callTypeId": "CT_6"
+    }
+  ],
+  "skillGroups": [
+    {
+      "id": "SG_1",
+      "name": "Lab skill 1",
+      "peripheralId": "PG_A"
+    },
+    {
+      "id": "SG_2",
+      "name": "Lab skill 2",
+      "peripheralId": "PG_B"
+    },
+    {
+      "id": "SG_3",
+      "name": "Lab skill 3",
+      "peripheralId": "PG_A"
+    },
+    {
+      "id": "SG_4",
+      "name": "Lab skill 4",
+      "peripheralId": "PG_B"
+    },
+    {
+      "id": "SG_5",
+      "name": "Lab skill 5",
+      "peripheralId": "PG_A"
+    },
+    {
+      "id": "SG_6",
+      "name": "Lab skill 6",
+      "peripheralId": "PG_B"
+    },
+    {
+      "id": "SG_7",
+      "name": "Lab skill 7",
+      "peripheralId": "PG_A"
+    },
+    {
+      "id": "SG_8",
+      "name": "Lab skill 8",
+      "peripheralId": "PG_B"
+    }
+  ],
+  "precisionQueues": [
+    {
+      "id": "PQ_1",
+      "name": "Lab precision 1",
+      "steps": [
+        {
+          "terms": [
+            "language = en"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PQ_2",
+      "name": "Lab precision 2",
+      "steps": [
+        {
+          "terms": [
+            "language = en"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PQ_3",
+      "name": "Lab precision 3",
+      "steps": [
+        {
+          "terms": [
+            "language = en"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PQ_4",
+      "name": "Lab precision 4",
+      "steps": [
+        {
+          "terms": [
+            "language = en"
+          ]
+        }
+      ]
+    }
+  ],
+  "agents": [
+    {
+      "id": "AG_01",
+      "name": "Lab Agent 01",
+      "skillGroupIds": [
+        "SG_1"
+      ],
+      "peripheralId": "PG_A"
+    },
+    {
+      "id": "AG_02",
+      "name": "Lab Agent 02",
+      "skillGroupIds": [
+        "SG_1"
+      ],
+      "peripheralId": "PG_A"
+    },
+    {
+      "id": "AG_03",
+      "name": "Lab Agent 03",
+      "skillGroupIds": [
+        "SG_2"
+      ],
+      "peripheralId": "PG_B"
+    },
+    {
+      "id": "AG_04",
+      "name": "Lab Agent 04",
+      "skillGroupIds": [
+        "SG_2"
+      ],
+      "peripheralId": "PG_B"
+    },
+    {
+      "id": "AG_05",
+      "name": "Lab Agent 05",
+      "skillGroupIds": [
+        "SG_3"
+      ],
+      "peripheralId": "PG_A"
+    },
+    {
+      "id": "AG_06",
+      "name": "Lab Agent 06",
+      "skillGroupIds": [
+        "SG_3"
+      ],
+      "peripheralId": "PG_A"
+    },
+    {
+      "id": "AG_07",
+      "name": "Lab Agent 07",
+      "skillGroupIds": [
+        "SG_4"
+      ],
+      "peripheralId": "PG_B"
+    },
+    {
+      "id": "AG_08",
+      "name": "Lab Agent 08",
+      "skillGroupIds": [
+        "SG_4"
+      ],
+      "peripheralId": "PG_B"
+    },
+    {
+      "id": "AG_09",
+      "name": "Lab Agent 09",
+      "skillGroupIds": [
+        "SG_5"
+      ],
+      "peripheralId": "PG_A"
+    },
+    {
+      "id": "AG_10",
+      "name": "Lab Agent 10",
+      "skillGroupIds": [
+        "SG_5"
+      ],
+      "peripheralId": "PG_A"
+    },
+    {
+      "id": "AG_11",
+      "name": "Lab Agent 11",
+      "skillGroupIds": [
+        "SG_6"
+      ],
+      "peripheralId": "PG_B"
+    },
+    {
+      "id": "AG_12",
+      "name": "Lab Agent 12",
+      "skillGroupIds": [
+        "SG_6"
+      ],
+      "peripheralId": "PG_B"
+    },
+    {
+      "id": "AG_13",
+      "name": "Lab Agent 13",
+      "skillGroupIds": [
+        "SG_7"
+      ],
+      "peripheralId": "PG_A"
+    },
+    {
+      "id": "AG_14",
+      "name": "Lab Agent 14",
+      "skillGroupIds": [
+        "SG_7"
+      ],
+      "peripheralId": "PG_A"
+    },
+    {
+      "id": "AG_15",
+      "name": "Lab Agent 15",
+      "skillGroupIds": [
+        "SG_8"
+      ],
+      "peripheralId": "PG_B"
+    },
+    {
+      "id": "AG_16",
+      "name": "Lab Agent 16",
+      "skillGroupIds": [
+        "SG_8"
+      ],
+      "peripheralId": "PG_B"
+    }
+  ],
+  "scripts": [
+    {
+      "id": "SCR_1",
+      "name": "Lab script 1",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "start"
+        },
+        {
+          "id": "menu",
+          "type": "run-external-script",
+          "targetId": "CVP_1"
+        },
+        {
+          "id": "skill-a",
+          "type": "queue",
+          "targetId": "SG_1"
+        },
+        {
+          "id": "skill-b",
+          "type": "queue",
+          "targetId": "SG_2"
+        },
+        {
+          "id": "precision",
+          "type": "precision-queue",
+          "targetId": "PQ_1"
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "menu"
+        },
+        {
+          "from": "menu",
+          "to": "skill-a"
+        },
+        {
+          "from": "skill-a",
+          "to": "skill-b"
+        },
+        {
+          "from": "skill-b",
+          "to": "precision"
+        }
+      ]
+    },
+    {
+      "id": "SCR_2",
+      "name": "Lab script 2",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "start"
+        },
+        {
+          "id": "menu",
+          "type": "run-external-script",
+          "targetId": "CVP_2"
+        },
+        {
+          "id": "skill-a",
+          "type": "queue",
+          "targetId": "SG_3"
+        },
+        {
+          "id": "skill-b",
+          "type": "queue",
+          "targetId": "SG_4"
+        },
+        {
+          "id": "precision",
+          "type": "precision-queue",
+          "targetId": "PQ_2"
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "menu"
+        },
+        {
+          "from": "menu",
+          "to": "skill-a"
+        },
+        {
+          "from": "skill-a",
+          "to": "skill-b"
+        },
+        {
+          "from": "skill-b",
+          "to": "precision"
+        }
+      ]
+    },
+    {
+      "id": "SCR_3",
+      "name": "Lab script 3",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "start"
+        },
+        {
+          "id": "menu",
+          "type": "run-external-script",
+          "targetId": "CVP_3"
+        },
+        {
+          "id": "skill-a",
+          "type": "queue",
+          "targetId": "SG_5"
+        },
+        {
+          "id": "skill-b",
+          "type": "queue",
+          "targetId": "SG_6"
+        },
+        {
+          "id": "precision",
+          "type": "precision-queue",
+          "targetId": "PQ_3"
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "menu"
+        },
+        {
+          "from": "menu",
+          "to": "skill-a"
+        },
+        {
+          "from": "skill-a",
+          "to": "skill-b"
+        },
+        {
+          "from": "skill-b",
+          "to": "precision"
+        }
+      ]
+    },
+    {
+      "id": "SCR_4",
+      "name": "Lab script 4",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "start"
+        },
+        {
+          "id": "menu",
+          "type": "run-external-script",
+          "targetId": "CVP_4"
+        },
+        {
+          "id": "skill-a",
+          "type": "queue",
+          "targetId": "SG_7"
+        },
+        {
+          "id": "skill-b",
+          "type": "queue",
+          "targetId": "SG_8"
+        },
+        {
+          "id": "precision",
+          "type": "precision-queue",
+          "targetId": "PQ_4"
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "menu"
+        },
+        {
+          "from": "menu",
+          "to": "skill-a"
+        },
+        {
+          "from": "skill-a",
+          "to": "skill-b"
+        },
+        {
+          "from": "skill-b",
+          "to": "precision"
+        }
+      ]
+    }
+  ],
+  "cvpApps": [
+    {
+      "id": "CVP_1",
+      "name": "Lab menu 1",
+      "customJava": false,
+      "menu": {
+        "id": "cvp-1",
+        "name": "Lab menu 1",
+        "blurb": "Synthetic lab menu. Same keys as the Hold the Line menu shape.",
+        "entryId": "welcome",
+        "retryLimit": 2,
+        "maxSteps": 6,
+        "goals": [
+          {
+            "id": "person",
+            "nodeId": "agent",
+            "en": "talk to a person",
+            "es": "hablar con una persona"
+          }
+        ],
+        "journeys": [],
+        "nodes": [
+          {
+            "id": "welcome",
+            "title": "Welcome",
+            "kind": "prompt",
+            "x": 40,
+            "y": 40,
+            "prompt": "Lab menu. Press 1 for a person."
+          },
+          {
+            "id": "agent",
+            "title": "Person",
+            "kind": "agent",
+            "x": 40,
+            "y": 160,
+            "prompt": "A lab specialist joins. End of menu."
+          }
+        ],
+        "edges": [
+          {
+            "id": "cvp-1-person",
+            "from": "welcome",
+            "to": "agent",
+            "trigger": {
+              "type": "dtmf",
+              "key": "1"
+            },
+            "label": "1 Person"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CVP_2",
+      "name": "Lab menu 2",
+      "customJava": false,
+      "menu": {
+        "id": "cvp-2",
+        "name": "Lab menu 2",
+        "blurb": "Synthetic lab menu. Same keys as the Hold the Line menu shape.",
+        "entryId": "welcome",
+        "retryLimit": 2,
+        "maxSteps": 6,
+        "goals": [
+          {
+            "id": "person",
+            "nodeId": "agent",
+            "en": "talk to a person",
+            "es": "hablar con una persona"
+          }
+        ],
+        "journeys": [],
+        "nodes": [
+          {
+            "id": "welcome",
+            "title": "Welcome",
+            "kind": "prompt",
+            "x": 40,
+            "y": 40,
+            "prompt": "Lab menu. Press 1 for a person."
+          },
+          {
+            "id": "agent",
+            "title": "Person",
+            "kind": "agent",
+            "x": 40,
+            "y": 160,
+            "prompt": "A lab specialist joins. End of menu."
+          }
+        ],
+        "edges": [
+          {
+            "id": "cvp-2-person",
+            "from": "welcome",
+            "to": "agent",
+            "trigger": {
+              "type": "dtmf",
+              "key": "1"
+            },
+            "label": "1 Person"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CVP_3",
+      "name": "Lab menu 3",
+      "customJava": false,
+      "menu": {
+        "id": "cvp-3",
+        "name": "Lab menu 3",
+        "blurb": "Synthetic lab menu. Same keys as the Hold the Line menu shape.",
+        "entryId": "welcome",
+        "retryLimit": 2,
+        "maxSteps": 6,
+        "goals": [
+          {
+            "id": "person",
+            "nodeId": "agent",
+            "en": "talk to a person",
+            "es": "hablar con una persona"
+          }
+        ],
+        "journeys": [],
+        "nodes": [
+          {
+            "id": "welcome",
+            "title": "Welcome",
+            "kind": "prompt",
+            "x": 40,
+            "y": 40,
+            "prompt": "Lab menu. Press 1 for a person."
+          },
+          {
+            "id": "agent",
+            "title": "Person",
+            "kind": "agent",
+            "x": 40,
+            "y": 160,
+            "prompt": "A lab specialist joins. End of menu."
+          }
+        ],
+        "edges": [
+          {
+            "id": "cvp-3-person",
+            "from": "welcome",
+            "to": "agent",
+            "trigger": {
+              "type": "dtmf",
+              "key": "1"
+            },
+            "label": "1 Person"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CVP_4",
+      "name": "Lab menu 4",
+      "customJava": false,
+      "menu": {
+        "id": "cvp-4",
+        "name": "Lab menu 4",
+        "blurb": "Synthetic lab menu. Same keys as the Hold the Line menu shape.",
+        "entryId": "welcome",
+        "retryLimit": 2,
+        "maxSteps": 6,
+        "goals": [
+          {
+            "id": "person",
+            "nodeId": "agent",
+            "en": "talk to a person",
+            "es": "hablar con una persona"
+          }
+        ],
+        "journeys": [],
+        "nodes": [
+          {
+            "id": "welcome",
+            "title": "Welcome",
+            "kind": "prompt",
+            "x": 40,
+            "y": 40,
+            "prompt": "Lab menu. Press 1 for a person."
+          },
+          {
+            "id": "agent",
+            "title": "Person",
+            "kind": "agent",
+            "x": 40,
+            "y": 160,
+            "prompt": "A lab specialist joins. End of menu."
+          }
+        ],
+        "edges": [
+          {
+            "id": "cvp-4-person",
+            "from": "welcome",
+            "to": "agent",
+            "trigger": {
+              "type": "dtmf",
+              "key": "1"
+            },
+            "label": "1 Person"
+          }
+        ]
+      }
+    }
+  ],
+  "ctiRoutePoints": [
+    {
+      "id": "RP_1",
+      "name": "Lab route point 1",
+      "pattern": "lab-rp-20",
+      "callTypeId": "CT_1",
+      "e911": false
+    },
+    {
+      "id": "RP_2",
+      "name": "Lab route point 2",
+      "pattern": "lab-rp-21",
+      "callTypeId": "CT_2",
+      "e911": false
+    },
+    {
+      "id": "RP_3",
+      "name": "Lab route point 3",
+      "pattern": "lab-rp-22",
+      "callTypeId": "CT_3",
+      "e911": false
+    },
+    {
+      "id": "RP_4",
+      "name": "Lab route point 4",
+      "pattern": "lab-rp-23",
+      "callTypeId": "CT_4",
+      "e911": false
+    }
+  ],
+  "translationRoutes": [
+    {
+      "id": "TR_A",
+      "name": "Lab translation A",
+      "pattern": "lab-9a"
+    },
+    {
+      "id": "TR_B",
+      "name": "Lab translation B",
+      "pattern": "lab-9b"
+    }
+  ],
+  "peripheralGateways": [
+    {
+      "id": "PG_A",
+      "name": "Lab gateway A"
+    },
+    {
+      "id": "PG_B",
+      "name": "Lab gateway B"
+    }
+  ],
+  "integrations": [
+    {
+      "id": "INT_REC",
+      "name": "Lab recording",
+      "kind": "recording"
+    },
+    {
+      "id": "INT_WFM",
+      "name": "Lab workforce",
+      "kind": "wfm"
+    },
+    {
+      "id": "INT_E911",
+      "name": "Lab emergency",
+      "kind": "e911"
+    },
+    {
+      "id": "INT_DIR",
+      "name": "Lab directory",
+      "kind": "phonebook"
+    }
+  ]
+}

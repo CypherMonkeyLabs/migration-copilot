@@ -1,0 +1,45 @@
+{
+  "name": "Migration Copilot",
+  "description": "LAB discovery card. The interface URL is a placeholder because this static lab has no hosted endpoint. The proto requires an absolute URL. example.com does not receive traffic from this page.",
+  "version": "1.0.0",
+  "supportedInterfaces": [
+    {
+      "url": "https://example.com/lab/migration-copilot",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": ["application/json", "text/plain"],
+  "defaultOutputModes": ["text/markdown", "application/json", "text/csv"],
+  "skills": [
+    {
+      "id": "inventory",
+      "name": "Inventory",
+      "description": "Counts every object in a synthetic contact-center export and lists orphans and dead routes.",
+      "tags": ["inventory", "ucce", "lab"]
+    },
+    {
+      "id": "mapper",
+      "name": "Mapper",
+      "description": "Maps each object to a Webex, Genesys Cloud, or Five9 concept with a confidence label.",
+      "tags": ["mapper", "webex", "genesys", "five9", "lab"]
+    },
+    {
+      "id": "risk",
+      "name": "Risk",
+      "description": "Flags migration gaps, including loops, custom CVP, and precision-queue steps, with a severity.",
+      "tags": ["risk", "cutover", "lab"]
+    },
+    {
+      "id": "plan",
+      "name": "Plan",
+      "description": "Writes cutover waves, rollback, a freeze window, and one UAT test per mapped route.",
+      "tags": ["plan", "uat", "lab"]
+    }
+  ]
+}

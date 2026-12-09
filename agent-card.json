@@ -1,0 +1,14 @@
+{
+  "schema": "lab-agent-card-v1",
+  "name": "Migration Copilot",
+  "description": "Short lab index. The A2A v1.0.1 card is .well-known/agent-card.json.",
+  "a2a": "./.well-known/agent-card.json",
+  "network": "./migration-copilot.network.json",
+  "agents": [
+    { "name": "Inventory", "id": "inventory" },
+    { "name": "Mapper", "id": "mapper" },
+    { "name": "Risk", "id": "risk" },
+    { "name": "Plan", "id": "plan" }
+  ],
+  "note": "LAB. This file is not the A2A card. See .well-known/agent-card.json."
+}

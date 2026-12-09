@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "migration-copilot",
+      "front_man": "copilot",
+      "aliases": [
+        "migration-copilot",
+        "copilot"
+      ],
+      "url": "migration-copilot"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

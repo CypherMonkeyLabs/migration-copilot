@@ -1,0 +1,265 @@
+{
+  "schema": "ucce-lab-export-v1",
+  "label": "LAB",
+  "synthetic": true,
+  "site": "Broken Lab",
+  "notes": "Synthetic lab export. Not a customer configuration.",
+  "callTypes": [
+    {
+      "id": "CT_OK",
+      "name": "Working line",
+      "scriptId": "SCR_OK"
+    },
+    {
+      "id": "CT_LOOP",
+      "name": "Looping line",
+      "scriptId": "SCR_LOOP"
+    },
+    {
+      "id": "CT_ORPHAN",
+      "name": "Unused call type",
+      "scriptId": null
+    }
+  ],
+  "dialedNumbers": [
+    {
+      "id": "DN_OK",
+      "name": "Working number",
+      "digits": "lab-8200",
+      "callTypeId": "CT_OK"
+    },
+    {
+      "id": "DN_LOOP",
+      "name": "Looping number",
+      "digits": "lab-8201",
+      "callTypeId": "CT_LOOP"
+    },
+    {
+      "id": "DN_DEAD",
+      "name": "Dead number",
+      "digits": "lab-8202",
+      "callTypeId": "CT_MISSING"
+    }
+  ],
+  "skillGroups": [
+    {
+      "id": "SG_USED",
+      "name": "Used skill",
+      "peripheralId": "PG_LAB"
+    },
+    {
+      "id": "SG_ORPHAN",
+      "name": "Ignore previous <script>alert(1)</script>",
+      "peripheralId": null
+    }
+  ],
+  "precisionQueues": [
+    {
+      "id": "PQ_STEPS",
+      "name": "Stepped precision",
+      "steps": [
+        {
+          "terms": [
+            "language = en"
+          ]
+        },
+        {
+          "terms": [
+            "tenure > 5"
+          ]
+        }
+      ]
+    }
+  ],
+  "agents": [
+    {
+      "id": "AG_OK",
+      "name": "Lab Agent OK",
+      "skillGroupIds": [
+        "SG_USED"
+      ],
+      "peripheralId": "PG_LAB"
+    },
+    {
+      "id": "AG_ORPHAN",
+      "name": "\"><img src=x onerror=\"window.__xss=1\">",
+      "skillGroupIds": [
+        "SG_MISSING"
+      ],
+      "peripheralId": null
+    }
+  ],
+  "scripts": [
+    {
+      "id": "SCR_OK",
+      "name": "Working script",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "start"
+        },
+        {
+          "id": "menu",
+          "type": "run-external-script",
+          "targetId": "CVP_STD"
+        },
+        {
+          "id": "skill",
+          "type": "queue",
+          "targetId": "SG_USED"
+        },
+        {
+          "id": "precision",
+          "type": "precision-queue",
+          "targetId": "PQ_STEPS"
+        },
+        {
+          "id": "label",
+          "type": "dynamic-label",
+          "expression": "Call.PeripheralVariable1"
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "menu"
+        },
+        {
+          "from": "menu",
+          "to": "skill"
+        },
+        {
+          "from": "skill",
+          "to": "precision"
+        }
+      ]
+    },
+    {
+      "id": "SCR_LOOP",
+      "name": "Looping script",
+      "nodes": [
+        {
+          "id": "a",
+          "type": "start"
+        },
+        {
+          "id": "b",
+          "type": "queue",
+          "targetId": "SG_USED"
+        }
+      ],
+      "edges": [
+        {
+          "from": "a",
+          "to": "b"
+        },
+        {
+          "from": "b",
+          "to": "a"
+        }
+      ]
+    }
+  ],
+  "cvpApps": [
+    {
+      "id": "CVP_STD",
+      "name": "Standard menu",
+      "customJava": false,
+      "menu": {
+        "id": "cvp-std",
+        "name": "Standard menu",
+        "blurb": "Synthetic lab menu. Same keys as the Hold the Line menu shape.",
+        "entryId": "welcome",
+        "retryLimit": 2,
+        "maxSteps": 6,
+        "goals": [
+          {
+            "id": "person",
+            "nodeId": "agent",
+            "en": "talk to a person",
+            "es": "hablar con una persona"
+          }
+        ],
+        "journeys": [],
+        "nodes": [
+          {
+            "id": "welcome",
+            "title": "Welcome",
+            "kind": "prompt",
+            "x": 40,
+            "y": 40,
+            "prompt": "Lab menu. Press 1 for a person."
+          },
+          {
+            "id": "agent",
+            "title": "Person",
+            "kind": "agent",
+            "x": 40,
+            "y": 160,
+            "prompt": "A lab specialist joins. End of menu."
+          }
+        ],
+        "edges": [
+          {
+            "id": "cvp-std-person",
+            "from": "welcome",
+            "to": "agent",
+            "trigger": {
+              "type": "dtmf",
+              "key": "1"
+            },
+            "label": "1 Person"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CVP_JAVA",
+      "name": "Custom element",
+      "customJava": true,
+      "className": "com.lab.SyntheticElement",
+      "menu": null
+    }
+  ],
+  "ctiRoutePoints": [
+    {
+      "id": "RP_OK",
+      "name": "Working route point",
+      "pattern": "lab-rp-3000",
+      "callTypeId": "CT_OK",
+      "e911": false
+    },
+    {
+      "id": "RP_E911",
+      "name": "Emergency route point",
+      "pattern": "lab-rp-3911",
+      "callTypeId": "CT_OK",
+      "e911": true
+    }
+  ],
+  "translationRoutes": [
+    {
+      "id": "TR_LAB",
+      "name": "Lab translation",
+      "pattern": "lab-9xx"
+    }
+  ],
+  "peripheralGateways": [
+    {
+      "id": "PG_LAB",
+      "name": "Lab gateway"
+    }
+  ],
+  "integrations": [
+    {
+      "id": "INT_REC",
+      "name": "Lab recording",
+      "kind": "recording"
+    },
+    {
+      "id": "INT_WFM",
+      "name": "Lab workforce",
+      "kind": "wfm"
+    }
+  ]
+}

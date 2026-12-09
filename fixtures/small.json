@@ -1,0 +1,173 @@
+{
+  "schema": "ucce-lab-export-v1",
+  "label": "LAB",
+  "synthetic": true,
+  "site": "Harbor Lab",
+  "notes": "Synthetic lab export. Not a customer configuration.",
+  "callTypes": [
+    {
+      "id": "CT_MAIN",
+      "name": "Main line",
+      "scriptId": "SCR_MAIN"
+    }
+  ],
+  "dialedNumbers": [
+    {
+      "id": "DN_MAIN",
+      "name": "Main dialed number",
+      "digits": "lab-8000",
+      "callTypeId": "CT_MAIN"
+    }
+  ],
+  "skillGroups": [
+    {
+      "id": "SG_MAIN",
+      "name": "Main skill",
+      "peripheralId": null
+    }
+  ],
+  "precisionQueues": [
+    {
+      "id": "PQ_MAIN",
+      "name": "Main precision",
+      "steps": [
+        {
+          "terms": [
+            "language = en"
+          ]
+        }
+      ]
+    }
+  ],
+  "agents": [
+    {
+      "id": "AG_01",
+      "name": "Lab Agent 01",
+      "skillGroupIds": [
+        "SG_MAIN"
+      ],
+      "peripheralId": null
+    },
+    {
+      "id": "AG_02",
+      "name": "Lab Agent 02",
+      "skillGroupIds": [
+        "SG_MAIN"
+      ],
+      "peripheralId": null
+    }
+  ],
+  "scripts": [
+    {
+      "id": "SCR_MAIN",
+      "name": "Main script",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "start"
+        },
+        {
+          "id": "menu",
+          "type": "run-external-script",
+          "targetId": "CVP_MAIN"
+        },
+        {
+          "id": "skill",
+          "type": "queue",
+          "targetId": "SG_MAIN"
+        },
+        {
+          "id": "precision",
+          "type": "precision-queue",
+          "targetId": "PQ_MAIN"
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "menu"
+        },
+        {
+          "from": "menu",
+          "to": "skill"
+        },
+        {
+          "from": "skill",
+          "to": "precision"
+        }
+      ]
+    }
+  ],
+  "cvpApps": [
+    {
+      "id": "CVP_MAIN",
+      "name": "Main menu",
+      "customJava": false,
+      "menu": {
+        "id": "cvp-main",
+        "name": "Main menu",
+        "blurb": "Synthetic lab menu. Same keys as the Hold the Line menu shape.",
+        "entryId": "welcome",
+        "retryLimit": 2,
+        "maxSteps": 6,
+        "goals": [
+          {
+            "id": "person",
+            "nodeId": "agent",
+            "en": "talk to a person",
+            "es": "hablar con una persona"
+          }
+        ],
+        "journeys": [],
+        "nodes": [
+          {
+            "id": "welcome",
+            "title": "Welcome",
+            "kind": "prompt",
+            "x": 40,
+            "y": 40,
+            "prompt": "Lab menu. Press 1 for a person."
+          },
+          {
+            "id": "agent",
+            "title": "Person",
+            "kind": "agent",
+            "x": 40,
+            "y": 160,
+            "prompt": "A lab specialist joins. End of menu."
+          }
+        ],
+        "edges": [
+          {
+            "id": "cvp-main-person",
+            "from": "welcome",
+            "to": "agent",
+            "trigger": {
+              "type": "dtmf",
+              "key": "1"
+            },
+            "label": "1 Person"
+          }
+        ]
+      }
+    }
+  ],
+  "ctiRoutePoints": [
+    {
+      "id": "RP_MAIN",
+      "name": "Main route point",
+      "pattern": "lab-rp-1000",
+      "callTypeId": "CT_MAIN",
+      "e911": false
+    }
+  ],
+  "translationRoutes": [],
+  "peripheralGateways": [],
+  "integrations": [
+    {
+      "id": "INT_DIR",
+      "name": "Lab directory",
+      "kind": "phonebook"
+    }
+  ]
+}

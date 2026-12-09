@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "migration-copilot",
+  "front_man": "copilot",
+  "available": false,
+  "reason": "This is a static lab bundle. It does not host an MCP server."
+}

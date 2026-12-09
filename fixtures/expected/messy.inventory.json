@@ -1,0 +1,40 @@
+{
+  "counts": {
+    "callTypes": 3,
+    "dialedNumbers": 3,
+    "skillGroups": 2,
+    "precisionQueues": 1,
+    "agents": 2,
+    "scripts": 2,
+    "cvpApps": 2,
+    "ctiRoutePoints": 2,
+    "translationRoutes": 1,
+    "peripheralGateways": 1,
+    "integrations": 2
+  },
+  "total": 21,
+  "orphans": [
+    {
+      "id": "CT_ORPHAN",
+      "kind": "call-type"
+    },
+    {
+      "id": "SG_ORPHAN",
+      "kind": "skill-group"
+    },
+    {
+      "id": "AG_ORPHAN",
+      "kind": "agent"
+    },
+    {
+      "id": "CVP_JAVA",
+      "kind": "cvp-app"
+    }
+  ],
+  "deadRoutes": [
+    {
+      "id": "DN_DEAD",
+      "kind": "dialed-number"
+    }
+  ]
+}
