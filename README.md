@@ -1,6 +1,6 @@
 # Migration Copilot
 
-**Live demo:** https://cyphermonkeylabs.github.io/migration-copilot/  
+**Live demo:** https://cyphermonkeylabs.com/migration-copilot/  
 **Source:** https://github.com/CypherMonkeyLabs/migration-copilot  
 **License:** MIT
 
